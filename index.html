@@ -1,1325 +1,555 @@
 <!DOCTYPE html>
-<html lang="ms" data-theme="dark" data-color-theme="emerald">
+<html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tasbih Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk kesan bunyi lembut -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Fon Google: Plus Jakarta Sans & Amiri (untuk sentuhan teks Arab yang kemas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        /* =========================================================
-           SISTEM TEMA WARNA MENYELURUH (MOD CERAH & MOD GELAP)
-           4 Tema: Hijau zamrud, Biru laut, Ungu lembut, Merah jambu
-           ========================================================= */
-        :root {
-            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            --radius-xl: 28px;
-            --radius-lg: 22px;
-            --radius-md: 16px;
-            --radius-sm: 12px;
-        }
-
-        /* ----- TEMA 1: HIJAU ZAMRUD ----- */
-        [data-color-theme="emerald"][data-theme="dark"] {
-            --bg-main: #061813;
-            --bg-pattern: rgba(16, 185, 129, 0.14);
-            --bg-card: #0b241d;
-            --bg-card-elevated: #113329;
-            --border-subtle: rgba(110, 231, 183, 0.16);
-            --text-primary: #f1f7f5;
-            --text-secondary: #98b8ac;
-            --accent: #10b981;
-            --accent-hover: #059669;
-            --accent-press: #34d399;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #d4af37;
-            --accent-soft: rgba(16, 185, 129, 0.16);
-            --accent-highlight-soft: rgba(212, 175, 55, 0.18);
-            --ring-track: rgba(255, 255, 255, 0.09);
-            --danger: #f87171;
-            --danger-bg: rgba(239, 68, 68, 0.16);
-            --danger-solid: #dc2626;
-            --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
-            --shadow-btn: 0 14px 30px -8px rgba(16, 185, 129, 0.45);
-        }
-
-        [data-color-theme="emerald"][data-theme="light"] {
-            --bg-main: #eef7f3;
-            --bg-pattern: rgba(5, 150, 105, 0.12);
-            --bg-card: #ffffff;
-            --bg-card-elevated: #e6f2ec;
-            --border-subtle: rgba(6, 78, 59, 0.14);
-            --text-primary: #07261c;
-            --text-secondary: #3f6356;
-            --accent: #059669;
-            --accent-hover: #047857;
-            --accent-press: #10b981;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #b45309;
-            --accent-soft: rgba(5, 150, 105, 0.13);
-            --accent-highlight-soft: rgba(180, 83, 9, 0.12);
-            --ring-track: rgba(6, 78, 59, 0.12);
-            --danger: #dc2626;
-            --danger-bg: rgba(220, 38, 38, 0.1);
-            --danger-solid: #dc2626;
-            --shadow-card: 0 18px 40px -12px rgba(6, 78, 59, 0.14);
-            --shadow-btn: 0 12px 26px -8px rgba(5, 150, 105, 0.42);
-        }
-
-        /* ----- TEMA 2: BIRU LAUT ----- */
-        [data-color-theme="ocean"][data-theme="dark"] {
-            --bg-main: #061524;
-            --bg-pattern: rgba(56, 189, 248, 0.14);
-            --bg-card: #0b2238;
-            --bg-card-elevated: #11304d;
-            --border-subtle: rgba(125, 211, 252, 0.18);
-            --text-primary: #f0f7fc;
-            --text-secondary: #98b4cc;
-            --accent: #0284c7;
-            --accent-hover: #0369a1;
-            --accent-press: #38bdf8;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #38bdf8;
-            --accent-soft: rgba(2, 132, 199, 0.22);
-            --accent-highlight-soft: rgba(56, 189, 248, 0.18);
-            --ring-track: rgba(255, 255, 255, 0.09);
-            --danger: #f87171;
-            --danger-bg: rgba(239, 68, 68, 0.16);
-            --danger-solid: #dc2626;
-            --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
-            --shadow-btn: 0 14px 30px -8px rgba(2, 132, 199, 0.48);
-        }
-
-        [data-color-theme="ocean"][data-theme="light"] {
-            --bg-main: #edf5fc;
-            --bg-pattern: rgba(2, 132, 199, 0.12);
-            --bg-card: #ffffff;
-            --bg-card-elevated: #e3eff9;
-            --border-subtle: rgba(12, 74, 110, 0.14);
-            --text-primary: #082438;
-            --text-secondary: #3b5c76;
-            --accent: #0284c7;
-            --accent-hover: #0369a1;
-            --accent-press: #0ea5e9;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #0369a1;
-            --accent-soft: rgba(2, 132, 199, 0.13);
-            --accent-highlight-soft: rgba(3, 105, 161, 0.12);
-            --ring-track: rgba(12, 74, 110, 0.12);
-            --danger: #dc2626;
-            --danger-bg: rgba(220, 38, 38, 0.1);
-            --danger-solid: #dc2626;
-            --shadow-card: 0 18px 40px -12px rgba(12, 74, 110, 0.14);
-            --shadow-btn: 0 12px 26px -8px rgba(2, 132, 199, 0.42);
-        }
-
-        /* ----- TEMA 3: UNGU LEMBUT ----- */
-        [data-color-theme="lavender"][data-theme="dark"] {
-            --bg-main: #161026;
-            --bg-pattern: rgba(167, 139, 250, 0.15);
-            --bg-card: #221938;
-            --bg-card-elevated: #2e224b;
-            --border-subtle: rgba(196, 181, 253, 0.18);
-            --text-primary: #f5f2fc;
-            --text-secondary: #b5a8d1;
-            --accent: #8b5cf6;
-            --accent-hover: #7c3aed;
-            --accent-press: #a78bfa;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #c4b5fd;
-            --accent-soft: rgba(139, 92, 246, 0.22);
-            --accent-highlight-soft: rgba(196, 181, 253, 0.18);
-            --ring-track: rgba(255, 255, 255, 0.09);
-            --danger: #f87171;
-            --danger-bg: rgba(239, 68, 68, 0.16);
-            --danger-solid: #dc2626;
-            --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
-            --shadow-btn: 0 14px 30px -8px rgba(139, 92, 246, 0.48);
-        }
-
-        [data-color-theme="lavender"][data-theme="light"] {
-            --bg-main: #f4f1fc;
-            --bg-pattern: rgba(124, 58, 237, 0.11);
-            --bg-card: #ffffff;
-            --bg-card-elevated: #ece6fa;
-            --border-subtle: rgba(76, 29, 149, 0.14);
-            --text-primary: #221142;
-            --text-secondary: #56427d;
-            --accent: #7c3aed;
-            --accent-hover: #6d28d9;
-            --accent-press: #8b5cf6;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #6d28d9;
-            --accent-soft: rgba(124, 58, 237, 0.12);
-            --accent-highlight-soft: rgba(109, 40, 217, 0.12);
-            --ring-track: rgba(76, 29, 149, 0.12);
-            --danger: #dc2626;
-            --danger-bg: rgba(220, 38, 38, 0.1);
-            --danger-solid: #dc2626;
-            --shadow-card: 0 18px 40px -12px rgba(76, 29, 149, 0.13);
-            --shadow-btn: 0 12px 26px -8px rgba(124, 58, 237, 0.4);
-        }
-
-        /* ----- TEMA 4: MERAH JAMBU ----- */
-        [data-color-theme="rose"][data-theme="dark"] {
-            --bg-main: #210d17;
-            --bg-pattern: rgba(244, 114, 182, 0.14);
-            --bg-card: #301422;
-            --bg-card-elevated: #401b2e;
-            --border-subtle: rgba(251, 207, 232, 0.18);
-            --text-primary: #fcf2f7;
-            --text-secondary: #cfa3b9;
-            --accent: #e11d48;
-            --accent-hover: #be123c;
-            --accent-press: #fb7185;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #fb7185;
-            --accent-soft: rgba(225, 29, 72, 0.22);
-            --accent-highlight-soft: rgba(251, 113, 133, 0.18);
-            --ring-track: rgba(255, 255, 255, 0.09);
-            --danger: #fca5a5;
-            --danger-bg: rgba(255, 255, 255, 0.08);
-            --danger-solid: #b91c1c;
-            --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
-            --shadow-btn: 0 14px 30px -8px rgba(225, 29, 72, 0.48);
-        }
-
-        [data-color-theme="rose"][data-theme="light"] {
-            --bg-main: #fdf1f5;
-            --bg-pattern: rgba(225, 29, 72, 0.11);
-            --bg-card: #ffffff;
-            --bg-card-elevated: #fae6ed;
-            --border-subtle: rgba(136, 19, 55, 0.14);
-            --text-primary: #3b0b1d;
-            --text-secondary: #7a3e54;
-            --accent: #e11d48;
-            --accent-hover: #be123c;
-            --accent-press: #f43f5e;
-            --accent-contrast: #ffffff;
-            --accent-highlight: #be123c;
-            --accent-soft: rgba(225, 29, 72, 0.12);
-            --accent-highlight-soft: rgba(190, 18, 60, 0.12);
-            --ring-track: rgba(136, 19, 55, 0.12);
-            --danger: #b91c1c;
-            --danger-bg: rgba(185, 28, 28, 0.1);
-            --danger-solid: #b91c1c;
-            --shadow-card: 0 18px 40px -12px rgba(136, 19, 55, 0.13);
-            --shadow-btn: 0 12px 26px -8px rgba(225, 29, 72, 0.4);
-        }
-
-        /* =========================================================
-           ASAS & SUSUN ATUR MESRA SEBELAH TANGAN
-           ========================================================= */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            height: 100%;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            line-height: 1.45;
-            overflow-x: hidden;
-        }
-
-        /* Corak titik halus latar belakang */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background-image: radial-gradient(var(--bg-pattern) 1.2px, transparent 1.2px);
-            background-size: 26px 26px;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .app-shell {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 440px;
-            min-height: min(760px, calc(100dvh - 28px));
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            padding: 20px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 16px;
-            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        /* ----- BAHAGIAN ATAS: HEADER & TETAPAN SASARAN ----- */
-        .top-zone {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-            border-radius: 13px;
-            background: var(--accent-soft);
-            color: var(--accent-highlight);
-            border: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .brand h1 {
-            font-size: 1.2rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-        }
-
-        .brand p {
-            font-size: 0.74rem;
-            color: var(--text-secondary);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .icon-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-card-elevated);
-            color: var(--text-primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .icon-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .icon-btn:active {
-            transform: scale(0.92);
-        }
-
-        .icon-btn.active {
-            color: var(--accent-highlight);
-            background: var(--accent-highlight-soft);
-            border-color: var(--accent-highlight);
-        }
-
-        .icon-btn.muted {
-            color: var(--text-secondary);
-            opacity: 0.65;
-        }
-
-        /* Butang Set Semula diasingkan di bahagian atas */
-        .icon-btn.reset-top {
-            background: var(--danger-bg);
-            color: var(--danger);
-            border-color: transparent;
-        }
-
-        .icon-btn.reset-top:hover {
-            border-color: var(--danger);
-        }
-
-        /* Panel Tetapan Sasaran */
-        .target-panel {
-            background: var(--bg-card-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            transition: background-color 0.3s ease, border-color 0.3s ease;
-        }
-
-        .target-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .target-row label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-        }
-
-        .target-input {
-            width: 96px;
-            padding: 6px 10px;
-            border-radius: 10px;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-card);
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 0.96rem;
-            font-weight: 700;
-            text-align: center;
-            outline: none;
-            font-variant-numeric: tabular-nums;
-            transition: border-color 0.2s ease, background-color 0.3s ease;
-        }
-
-        .target-input:focus {
-            border-color: var(--accent);
-        }
-
-        .preset-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 7px;
-        }
-
-        .preset-btn {
-            padding: 7px 4px;
-            border-radius: 10px;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-card);
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-variant-numeric: tabular-nums;
-            transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .preset-btn:hover {
-            border-color: var(--accent);
-        }
-
-        .preset-btn:active {
-            transform: scale(0.95);
-        }
-
-        .preset-btn.active {
-            background: var(--accent-soft);
-            border-color: var(--accent);
-            color: var(--accent-highlight);
-        }
-
-        /* Sepanduk Makluman Sasaran Tercapai */
-        .goal-banner {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 11px 14px;
-            border-radius: 14px;
-            background: var(--accent-highlight-soft);
-            border: 1px solid var(--accent-highlight);
-            color: var(--text-primary);
-            animation: slideFade 0.3s ease;
-        }
-
-        .goal-banner.show {
-            display: flex;
-        }
-
-        .goal-banner-content {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.88rem;
-            font-weight: 700;
-        }
-
-        .goal-banner-close {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 1.2rem;
-            line-height: 1;
-            padding: 2px 4px;
-        }
-
-        @keyframes slideFade {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ----- BAHAGIAN TENGAH: GELANG KEMAJUAN & TEMA WARNA ----- */
-        .center-zone {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            padding: 4px 0;
-        }
-
-        .ring-wrapper {
-            position: relative;
-            width: 236px;
-            height: 236px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .progress-ring {
-            width: 100%;
-            height: 100%;
-            transform: rotate(-90deg);
-        }
-
-        .ring-track {
-            fill: none;
-            stroke: var(--ring-track);
-            stroke-width: 13;
-        }
-
-        .ring-fill {
-            fill: none;
-            stroke: var(--accent);
-            stroke-width: 13;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.32s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
-        }
-
-        .ring-fill.completed {
-            stroke: var(--accent-highlight);
-        }
-
-        .ring-center {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            pointer-events: none;
-            padding: 18px;
-        }
-
-        .count-display {
-            font-size: 4.1rem;
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -0.04em;
-            font-variant-numeric: tabular-nums;
-            transition: transform 0.1s ease;
-        }
-
-        .count-display.bump {
-            transform: scale(1.09);
-        }
-
-        .ratio-display {
-            margin-top: 8px;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .meta-pills {
-            margin-top: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .pill-badge {
-            padding: 3px 10px;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .pill-percent {
-            background: var(--accent-soft);
-            color: var(--accent-highlight);
-        }
-
-        .pill-remain {
-            background: var(--bg-card-elevated);
-            color: var(--text-secondary);
-            border: 1px solid var(--border-subtle);
-        }
-
-        /* Pemilih Tema Warna (4 Swatch) */
-        .theme-picker {
-            width: 100%;
-            background: var(--bg-card-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 10px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .theme-picker-label {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            text-align: center;
-        }
-
-        .swatch-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-        }
-
-        .swatch-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            padding: 7px 4px;
-            border-radius: 12px;
-            border: 1px solid transparent;
-            background: var(--bg-card);
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.7rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.12s ease, border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .swatch-btn:hover {
-            border-color: var(--accent);
-            color: var(--text-primary);
-        }
-
-        .swatch-btn:active {
-            transform: scale(0.95);
-        }
-
-        .swatch-btn.active {
-            border-color: var(--accent);
-            color: var(--text-primary);
-            box-shadow: 0 0 0 1px var(--accent);
-        }
-
-        .swatch-dot {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
-        }
-
-        .swatch-emerald { background: linear-gradient(135deg, #10b981, #047857); }
-        .swatch-ocean   { background: linear-gradient(135deg, #38bdf8, #0284c7); }
-        .swatch-lavender{ background: linear-gradient(135deg, #c4b5fd, #7c3aed); }
-        .swatch-rose    { background: linear-gradient(135deg, #fb7185, #e11d48); }
-
-        /* ----- BAHAGIAN BAWAH: ZON IBU JARI & FOOTER ----- */
-        .bottom-zone {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .count-btn {
-            width: 100%;
-            min-height: 78px;
-            border-radius: 18px;
-            border: none;
-            background: var(--accent);
-            cursor: pointer;
-            display: block;
+        /* Halang pemilihan teks dan zoom tidak sengaja apabila menekan laju di telefon */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
-            transition: background-color 0.12s ease;
         }
 
-        .count-btn:active,
-        .count-btn.pressed {
-            background: var(--accent-press);
-        }
-
-        .app-footer {
-            text-align: center;
-            font-size: 0.74rem;
-            color: var(--text-secondary);
-            padding-top: 2px;
-        }
-
-        /* ----- MODAL PENGESAHAN SET SEMULA ----- */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.58);
-            backdrop-filter: blur(4px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 50;
-        }
-
-        .modal-backdrop.show {
-            display: flex;
-        }
-
-        .modal-box {
-            width: 100%;
-            max-width: 340px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 22px;
-            padding: 22px;
-            text-align: center;
-            box-shadow: var(--shadow-card);
-        }
-
-        .modal-box h2 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .modal-box p {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-        }
-
-        .modal-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .btn-cancel, .btn-confirm-reset {
-            padding: 11px 14px;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            border: 1px solid transparent;
-        }
-
-        .btn-cancel {
-            background: var(--bg-card-elevated);
-            color: var(--text-primary);
-            border-color: var(--border-subtle);
-        }
-
-        .btn-confirm-reset {
-            background: var(--danger-solid);
-            color: #ffffff;
-        }
-
-        /* Penyesuaian skrin telefon kecil */
-        @media (max-width: 380px) {
-            body {
-                padding: 10px;
+        /* Animasi denyutan lembut untuk butang tasbih */
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
             }
-            .app-shell {
-                padding: 16px;
-                min-height: calc(100dvh - 20px);
-                border-radius: 24px;
+            100% {
+                transform: scale(1.18);
+                opacity: 0;
             }
-            .ring-wrapper {
-                width: 210px;
-                height: 210px;
-            }
-            .count-display {
-                font-size: 3.4rem;
-            }
-            .count-btn {
-                min-height: 78px;
-            }
+        }
+        .animate-ripple {
+            animation: ripple 0.55s cubic-bezier(0, 0.2, 0.8, 1) forwards;
+        }
+
+        /* Transisi licin untuk bulatan kemajuan SVG */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.25s ease-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* Corak geometri halus pada latar belakang */
+        .bg-pattern {
+            background-color: #f4f7f5;
+            background-image: radial-gradient(#0d9488 0.5px, transparent 0.5px), radial-gradient(#0d9488 0.5px, #f4f7f5 0.5px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            background-opacity: 0.05;
         }
     </style>
 </head>
-<body>
+<body class="bg-gradient-to-b from-emerald-50 via-teal-50/40 to-stone-100 text-stone-800 min-h-screen flex flex-col justify-between antialiased no-select overflow-x-hidden">
 
-    <main class="app-shell" aria-label="Aplikasi Tasbih Digital">
-        <!-- 1. BAHAGIAN ATAS: HEADER, KAWALAN & TETAPAN SASARAN -->
-        <div class="top-zone">
-            <header class="header">
-                <div class="brand">
-                    <div class="brand-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="5" r="2"/>
-                            <circle cx="17.5" cy="7.5" r="2"/>
-                            <circle cx="19" cy="13" r="2"/>
-                            <circle cx="15" cy="18" r="2"/>
-                            <circle cx="9" cy="18" r="2"/>
-                            <circle cx="5" cy="13" r="2"/>
-                            <circle cx="6.5" cy="7.5" r="2"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1>Tasbih Digital</h1>
-                        <p>Pembilang zikir umum</p>
-                    </div>
-                </div>
-
-                <div class="header-actions">
-                    <!-- Butang Bunyi -->
-                    <button id="soundToggle" class="icon-btn active" type="button" title="Togol Bunyi" aria-label="Togol Bunyi">
-                        <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                        </svg>
-                        <svg id="soundIconOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                            <line x1="23" y1="9" x2="17" y2="15"/>
-                            <line x1="17" y1="9" x2="23" y2="15"/>
-                        </svg>
-                    </button>
-
-                    <!-- Butang Getaran -->
-                    <button id="vibrateToggle" class="icon-btn active" type="button" title="Togol Getaran" aria-label="Togol Getaran">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="6" y="4" width="12" height="16" rx="2" ry="2"/>
-                            <line x1="2" y1="9" x2="2" y2="15"/>
-                            <line x1="22" y1="9" x2="22" y2="15"/>
-                        </svg>
-                    </button>
-
-                    <!-- Butang Mod Cerah / Gelap -->
-                    <button id="themeToggle" class="icon-btn" type="button" title="Tukar Mod Cerah atau Gelap" aria-label="Tukar Mod Cerah atau Gelap">
-                        <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"/>
-                            <line x1="12" y1="1" x2="12" y2="3"/>
-                            <line x1="12" y1="21" x2="12" y2="23"/>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                            <line x1="1" y1="12" x2="3" y2="12"/>
-                            <line x1="21" y1="12" x2="23" y2="12"/>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                        </svg>
-                        <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                        </svg>
-                    </button>
-
-                    <!-- Butang Set Semula (Diasingkan di bahagian atas) -->
-                    <button id="resetBtn" class="icon-btn reset-top" type="button" title="Set Semula Kiraan" aria-label="Set Semula Kiraan">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                            <path d="M3 3v5h5"/>
-                        </svg>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Tetapan Sasaran -->
-            <section class="target-panel" aria-label="Tetapan sasaran bilangan zikir">
-                <div class="target-row">
-                    <label for="targetInput">Sasaran Bilangan</label>
-                    <input id="targetInput" class="target-input" type="number" min="1" max="1000000" value="33" aria-label="Masukkan sasaran bilangan zikir">
-                </div>
-                <div class="preset-grid" role="group" aria-label="Pratetap sasaran pantas">
-                    <button class="preset-btn active" type="button" data-preset="33">33</button>
-                    <button class="preset-btn" type="button" data-preset="99">99</button>
-                    <button class="preset-btn" type="button" data-preset="100">100</button>
-                    <button class="preset-btn" type="button" data-preset="1000">1000</button>
-                </div>
-            </section>
-
-            <!-- Sepanduk Makluman Sasaran Tercapai -->
-            <div id="goalBanner" class="goal-banner" role="alert" aria-live="polite">
-                <div class="goal-banner-content">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent-highlight)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
-                    <span>Alhamdulillah! Sasaran telah tercapai.</span>
-                </div>
-                <button id="closeBanner" class="goal-banner-close" type="button" aria-label="Tutup makluman">&times;</button>
-            </div>
+    <!-- Pengepala (Header) -->
+    <header class="w-full max-w-md mx-auto px-5 pt-6 pb-2 flex items-center justify-between">
+        <div>
+            <h1 class="text-xl font-bold text-emerald-950 tracking-tight">Tasbih Digital</h1>
+            <p class="text-xs text-emerald-700/80 font-medium">Tenang dalam setiap zikir</p>
         </div>
 
-        <!-- 2. BAHAGIAN TENGAH: GELANG KEMAJUAN & PILIHAN TEMA WARNA -->
-        <div class="center-zone">
-            <div class="ring-wrapper" aria-live="polite">
-                <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
-                    <circle class="ring-track" cx="110" cy="110" r="96"></circle>
-                    <circle id="progressRingFill" class="ring-fill" cx="110" cy="110" r="96"></circle>
+        <!-- Butang Kawalan Audio & Getaran -->
+        <div class="flex items-center gap-2">
+            <!-- Butang Bunyi -->
+            <button id="toggleSoundBtn" type="button" aria-label="Tukar mod bunyi" class="p-2.5 rounded-full bg-white/80 hover:bg-white text-emerald-800 shadow-sm border border-emerald-100 transition active:scale-95">
+                <!-- Ikon Bunyi Aktif -->
+                <svg id="iconSoundOn" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
                 </svg>
-                <div class="ring-center">
-                    <div id="countDisplay" class="count-display">0</div>
-                    <div id="ratioDisplay" class="ratio-display">0 / 33</div>
-                    <div class="meta-pills">
-                        <span id="percentBadge" class="pill-badge pill-percent">0%</span>
-                        <span id="remainBadge" class="pill-badge pill-remain">Baki 33</span>
-                    </div>
+                <!-- Ikon Bunyi Senyap (Tersembunyi secara lalai) -->
+                <svg id="iconSoundOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+            </button>
+
+            <!-- Butang Set Semula (Reset) -->
+            <button id="openResetModalBtn" type="button" aria-label="Set semula kiraan" class="p-2.5 rounded-full bg-white/80 hover:bg-rose-50 text-stone-600 hover:text-rose-600 shadow-sm border border-emerald-100 transition active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="w-full max-w-md mx-auto px-5 py-4 flex-1 flex flex-col items-center justify-center gap-6">
+
+        <!-- Pemilih Sasaran & Zikir -->
+        <div class="w-full bg-white/75 backdrop-blur-md rounded-2xl p-2 shadow-sm border border-emerald-100/80 flex items-center justify-between gap-1">
+            <button data-target="33" class="target-btn flex-1 py-2 px-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-emerald-700 text-white shadow-sm">
+                33
+            </button>
+            <button data-target="99" class="target-btn flex-1 py-2 px-3 rounded-xl text-sm font-semibold transition-all duration-200 text-emerald-900/70 hover:bg-emerald-50">
+                99
+            </button>
+            <button data-target="100" class="target-btn flex-1 py-2 px-3 rounded-xl text-sm font-semibold transition-all duration-200 text-emerald-900/70 hover:bg-emerald-50">
+                100
+            </button>
+            <button data-target="0" class="target-btn flex-1 py-2 px-3 rounded-xl text-sm font-semibold transition-all duration-200 text-emerald-900/70 hover:bg-emerald-50">
+                Tiada Had
+            </button>
+        </div>
+
+        <!-- Kad Zikir Cadangan (Boleh ditukar) -->
+        <button id="zikirCardBtn" type="button" class="w-full text-center py-3 px-4 rounded-2xl bg-white/60 hover:bg-white/90 border border-emerald-100/70 shadow-sm transition active:scale-[0.99]">
+            <p id="zikirArabic" class="font-arabic text-2xl sm:text-3xl text-emerald-950 mb-1 leading-relaxed">سُبْحَانَ اللَّهِ</p>
+            <p id="zikirRumi" class="text-xs sm:text-sm font-medium text-emerald-800/80">Subhanallah • Maha Suci Allah</p>
+            <p class="text-[10px] text-emerald-600/70 mt-1">Tekan sini untuk tukar bacaan zikir</p>
+        </button>
+
+        <!-- Paparan Nombor & Penunjuk Kemajuan Bulatan -->
+        <div class="relative flex items-center justify-center my-2">
+            <!-- SVG Bulatan Kemajuan -->
+            <svg class="w-60 h-60 sm:w-64 sm:h-64 drop-shadow-sm" viewBox="0 0 220 220">
+                <!-- Bulatan Latar -->
+                <circle
+                    cx="110"
+                    cy="110"
+                    r="96"
+                    stroke="#e2ece9"
+                    stroke-width="10"
+                    fill="rgba(255,255,255,0.65)"
+                />
+                <!-- Bulatan Kemajuan -->
+                <circle
+                    id="progressCircle"
+                    class="progress-ring__circle"
+                    cx="110"
+                    cy="110"
+                    r="96"
+                    stroke="#047857"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    fill="transparent"
+                />
+            </svg>
+
+            <!-- Teks Nombor di Tengah -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-700/70 mb-1">Kiraan</span>
+                <span id="countDisplay" class="text-6xl sm:text-7xl font-extrabold text-emerald-950 tabular-nums tracking-tight transition-transform duration-100">0</span>
+                <div id="targetBadge" class="mt-2 px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-semibold">
+                    Sasaran: <span id="targetDisplay">33</span>
                 </div>
             </div>
+        </div>
 
-            <!-- Pilihan Tema Warna (4 Swatch) -->
-            <section class="theme-picker" aria-label="Pilihan tema warna aplikasi">
-                <div class="theme-picker-label">Pilihan Tema Warna</div>
-                <div class="swatch-grid">
-                    <button class="swatch-btn active" type="button" data-color-theme="emerald" aria-label="Tema Hijau zamrud">
-                        <span class="swatch-dot swatch-emerald" aria-hidden="true"></span>
-                        <span>Zamrud</span>
-                    </button>
-                    <button class="swatch-btn" type="button" data-color-theme="ocean" aria-label="Tema Biru laut">
-                        <span class="swatch-dot swatch-ocean" aria-hidden="true"></span>
-                        <span>Biru laut</span>
-                    </button>
-                    <button class="swatch-btn" type="button" data-color-theme="lavender" aria-label="Tema Ungu lembut">
-                        <span class="swatch-dot swatch-lavender" aria-hidden="true"></span>
-                        <span>Ungu</span>
-                    </button>
-                    <button class="swatch-btn" type="button" data-color-theme="rose" aria-label="Tema Merah jambu">
-                        <span class="swatch-dot swatch-rose" aria-hidden="true"></span>
-                        <span>Jambu</span>
-                    </button>
+        <!-- Notis Apabila Sasaran Dicapai (Tersembunyi secara lalai) -->
+        <div id="completionBanner" class="hidden w-full py-2.5 px-4 rounded-xl bg-emerald-700 text-white text-sm font-medium text-center shadow-md animate-bounce">
+            Alhamdulillah! Sasaran zikir telah dicapai.
+        </div>
+
+        <!-- Butang Utama Tambah Kiraan -->
+        <div class="w-full flex flex-col items-center gap-3 mt-1">
+            <div class="relative flex items-center justify-center">
+                <!-- Gelung animasi ripple -->
+                <span id="rippleEffect" class="absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-emerald-500/40 pointer-events-none opacity-0"></span>
+                
+                <button id="incrementBtn" type="button" aria-label="Tambah kiraan" class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-xl shadow-emerald-900/25 border-4 border-white/80 flex flex-col items-center justify-center gap-1 transition-transform duration-100 active:scale-95 hover:from-emerald-500 hover:to-teal-700 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span class="text-xs font-semibold tracking-wider uppercase opacity-90">Tekan</span>
+                </button>
+            </div>
+
+            <!-- Baris Info Jumlah Keseluruhan & Pusingan -->
+            <div class="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-white/60 border border-emerald-100/70 text-xs text-emerald-900/80 font-medium">
+                <div>
+                    Pusingan: <span id="roundDisplay" class="font-bold text-emerald-950">0</span>
                 </div>
-            </section>
+                <div>
+                    Jumlah Keseluruhan: <span id="totalDisplay" class="font-bold text-emerald-950">0</span>
+                </div>
+            </div>
         </div>
 
-        <!-- 3. BAHAGIAN BAWAH: ZON IBU JARI & FOOTER -->
-        <div class="bottom-zone">
-            <button id="countBtn" class="count-btn" type="button" aria-label="Kira"></button>
-
-            <footer class="app-footer">
-                Dibangunkan oleh Fauzi &bull; Tasbih Digital 2026
-            </footer>
-        </div>
     </main>
 
-    <!-- Modal Pengesahan Set Semula -->
-    <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-        <div class="modal-box">
-            <h2 id="resetModalTitle">Set Semula Kiraan?</h2>
-            <p>Adakah anda pasti mahu mengembalikan kiraan semasa kepada sifar (0)?</p>
-            <div class="modal-actions">
-                <button id="cancelReset" class="btn-cancel" type="button">Batal</button>
-                <button id="confirmReset" class="btn-confirm-reset" type="button">Ya, Set Semula</button>
+    <!-- Kaki Halaman (Footer) -->
+    <footer class="w-full max-w-md mx-auto px-5 pb-6 pt-2 text-center">
+        <p class="text-[11px] text-emerald-800/60">
+            Kiraan disimpan secara automatik di peranti anda.
+        </p>
+    </footer>
+
+    <!-- Modal Pengesahan Set Semula (Reset) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emerald-950/40 backdrop-blur-sm transition-opacity">
+        <div class="w-full max-w-xs bg-white rounded-3xl p-6 shadow-2xl border border-emerald-100 text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold text-stone-800 mb-1">Set Semula Kiraan?</h2>
+            <p class="text-xs text-stone-500 mb-6">Pilih sama ada ingin menetapkan semula kiraan semasa sahaja atau semua rekod.</p>
+            
+            <div class="flex flex-col gap-2">
+                <button id="confirmResetCurrentBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition active:scale-95">
+                    Set Semula Kiraan Semasa
+                </button>
+                <button id="confirmResetAllBtn" type="button" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-semibold transition active:scale-95">
+                    Padam Semua (Termasuk Jumlah)
+                </button>
+                <button id="cancelResetBtn" type="button" class="w-full py-2.5 mt-1 rounded-xl text-stone-500 hover:bg-stone-100 text-sm font-medium transition">
+                    Batal
+                </button>
             </div>
         </div>
     </div>
 
     <script>
-        (function () {
-            "use strict";
+        // ==========================================
+        // Konfigurasi & Data Zikir
+        // ==========================================
+        const ZIKIR_LIST = [
+            { arabic: "سُبْحَانَ اللَّهِ", rumi: "Subhanallah • Maha Suci Allah" },
+            { arabic: "الْحَمْدُ لِلَّهِ", rumi: "Alhamdulillah • Segala puji bagi Allah" },
+            { arabic: "اللَّهُ أَكْبَرُ", rumi: "Allahu Akbar • Allah Maha Besar" },
+            { arabic: "لَا إِلَٰهَ إِلَّا اللَّهُ", rumi: "La ilaha illallah • Tiada Tuhan selain Allah" },
+            { arabic: "أَسْتَغْفِرُ اللَّهَ", rumi: "Astaghfirullah • Aku memohon ampun kepada Allah" }
+        ];
 
-            // Kunci penyimpanan tempatan (localStorage)
-            const STORAGE_KEY = "tasbih_digital_umum_v2";
-            const VALID_COLOR_THEMES = ["emerald", "ocean", "lavender", "rose"];
+        const STORAGE_KEY = "tasbih_digital_my_v1";
 
-            // Keadaan asal aplikasi
-            const state = {
-                count: 0,
-                target: 33,
-                colorTheme: "emerald",
-                theme: "dark",
-                soundEnabled: true,
-                vibrateEnabled: true
-            };
+        // Keadaan Aplikasi (State)
+        let state = {
+            count: 0,
+            target: 33,
+            total: 0,
+            round: 0,
+            soundEnabled: true,
+            zikirIndex: 0
+        };
 
-            // Rujukan elemen DOM
-            const htmlEl = document.documentElement;
-            const countDisplay = document.getElementById("countDisplay");
-            const ratioDisplay = document.getElementById("ratioDisplay");
-            const percentBadge = document.getElementById("percentBadge");
-            const remainBadge = document.getElementById("remainBadge");
-            const progressRingFill = document.getElementById("progressRingFill");
-            const countBtn = document.getElementById("countBtn");
-            const targetInput = document.getElementById("targetInput");
-            const presetBtns = document.querySelectorAll(".preset-btn");
-            const swatchBtns = document.querySelectorAll(".swatch-btn");
-            const goalBanner = document.getElementById("goalBanner");
-            const closeBanner = document.getElementById("closeBanner");
+        // Rujukan Elemen DOM
+        const countDisplay = document.getElementById("countDisplay");
+        const targetDisplay = document.getElementById("targetDisplay");
+        const targetBadge = document.getElementById("targetBadge");
+        const roundDisplay = document.getElementById("roundDisplay");
+        const totalDisplay = document.getElementById("totalDisplay");
+        const progressCircle = document.getElementById("progressCircle");
+        const incrementBtn = document.getElementById("incrementBtn");
+        const rippleEffect = document.getElementById("rippleEffect");
+        const completionBanner = document.getElementById("completionBanner");
+        const targetBtns = document.querySelectorAll(".target-btn");
 
-            const soundToggle = document.getElementById("soundToggle");
-            const soundIconOn = document.getElementById("soundIconOn");
-            const soundIconOff = document.getElementById("soundIconOff");
-            const vibrateToggle = document.getElementById("vibrateToggle");
-            const themeToggle = document.getElementById("themeToggle");
-            const themeIconSun = document.getElementById("themeIconSun");
-            const themeIconMoon = document.getElementById("themeIconMoon");
+        const toggleSoundBtn = document.getElementById("toggleSoundBtn");
+        const iconSoundOn = document.getElementById("iconSoundOn");
+        const iconSoundOff = document.getElementById("iconSoundOff");
 
-            const resetBtn = document.getElementById("resetBtn");
-            const resetModal = document.getElementById("resetModal");
-            const cancelReset = document.getElementById("cancelReset");
-            const confirmReset = document.getElementById("confirmReset");
+        const zikirCardBtn = document.getElementById("zikirCardBtn");
+        const zikirArabic = document.getElementById("zikirArabic");
+        const zikirRumi = document.getElementById("zikirRumi");
 
-            // Kiraan lilitan gelang SVG (r = 96)
-            const RING_RADIUS = 96;
-            const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-            progressRingFill.style.strokeDasharray = String(RING_CIRCUMFERENCE);
-            progressRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+        const resetModal = document.getElementById("resetModal");
+        const openResetModalBtn = document.getElementById("openResetModalBtn");
+        const cancelResetBtn = document.getElementById("cancelResetBtn");
+        const confirmResetCurrentBtn = document.getElementById("confirmResetCurrentBtn");
+        const confirmResetAllBtn = document.getElementById("confirmResetAllBtn");
 
-            // Web Audio API (tanpa fail audio luaran)
-            let audioCtx = null;
+        // Konfigurasi Bulatan SVG
+        const radius = progressCircle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+        progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+        progressCircle.style.strokeDashoffset = circumference;
 
-            function getAudioContext() {
-                if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-                    const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AudioCtxClass();
+        // ==========================================
+        // Enjin Bunyi (Tone.js)
+        // ==========================================
+        let synth = null;
+        let chimeSynth = null;
+
+        function initAudio() {
+            try {
+                if (!synth) {
+                    synth = new Tone.MembraneSynth({
+                        pitchDecay: 0.015,
+                        octaves: 2,
+                        envelope: { attack: 0.001, decay: 0.06, sustain: 0, release: 0.05 }
+                    }).toDestination();
+                    synth.volume.value = -14;
                 }
-                if (audioCtx && audioCtx.state === "suspended") {
-                    audioCtx.resume().catch(function () {});
+                if (!chimeSynth) {
+                    chimeSynth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.01, decay: 0.4, sustain: 0.1, release: 0.8 }
+                    }).toDestination();
+                    chimeSynth.volume.value = -10;
                 }
-                return audioCtx;
+            } catch (e) {
+                console.warn("Audio tidak dapat dimulakan:", e);
             }
+        }
 
-            function playClickSound() {
-                if (!state.soundEnabled) return;
-                try {
-                    const ctx = getAudioContext();
-                    if (!ctx) return;
-
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(520, ctx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(260, ctx.currentTime + 0.045);
-
-                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
-
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-
-                    osc.start();
-                    osc.stop(ctx.currentTime + 0.06);
-                } catch (e) {}
-            }
-
-            function playGoalChime() {
-                if (!state.soundEnabled) return;
-                try {
-                    const ctx = getAudioContext();
-                    if (!ctx) return;
-
-                    const notes = [523.25, 659.25, 783.99];
-                    notes.forEach(function (freq, index) {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        const start = ctx.currentTime + index * 0.12;
-
-                        osc.type = "triangle";
-                        osc.frequency.setValueAtTime(freq, start);
-
-                        gain.gain.setValueAtTime(0.001, start);
-                        gain.gain.linearRampToValueAtTime(0.11, start + 0.03);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.65);
-
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-
-                        osc.start(start);
-                        osc.stop(start + 0.7);
-                    });
-                } catch (e) {}
-            }
-
-            // Vibration API (untuk telefon pintar)
-            function triggerVibration(pattern) {
-                if (!state.vibrateEnabled) return;
-                if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-                    try {
-                        navigator.vibrate(pattern);
-                    } catch (e) {}
+        function playClickSound() {
+            if (!state.soundEnabled) return;
+            try {
+                if (Tone.context.state !== "running") {
+                    Tone.start();
                 }
+                initAudio();
+                synth.triggerAttackRelease("C4", "32n");
+            } catch (e) {
+                // Abaikan jika pelayar menyekat audio
+            }
+        }
+
+        function playCompletionSound() {
+            if (!state.soundEnabled) return;
+            try {
+                if (Tone.context.state !== "running") {
+                    Tone.start();
+                }
+                initAudio();
+                const now = Tone.now();
+                chimeSynth.triggerAttackRelease("E5", "8n", now);
+                chimeSynth.triggerAttackRelease("G5", "8n", now + 0.12);
+                chimeSynth.triggerAttackRelease("C6", "4n", now + 0.24);
+            } catch (e) {
+                // Abaikan jika pelayar menyekat audio
+            }
+        }
+
+        // ==========================================
+        // Fungsi Simpan & Muat Data (localStorage)
+        // ==========================================
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Gagal menyimpan data:", e);
+            }
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn("Gagal memuatkan data:", e);
+            }
+        }
+
+        // ==========================================
+        // Fungsi Kemas Kini Antaramuka (UI)
+        // ==========================================
+        function updateUI() {
+            countDisplay.textContent = state.count;
+            roundDisplay.textContent = state.round;
+            totalDisplay.textContent = state.total;
+
+            // Kemas kini paparan sasaran & bulatan kemajuan
+            if (state.target > 0) {
+                targetBadge.classList.remove("hidden");
+                targetDisplay.textContent = state.target;
+                const progress = Math.min(state.count / state.target, 1);
+                const offset = circumference - progress * circumference;
+                progressCircle.style.strokeDashoffset = offset;
+            } else {
+                targetBadge.classList.remove("hidden");
+                targetDisplay.textContent = "∞";
+                progressCircle.style.strokeDashoffset = 0;
             }
 
-            // Simpan & muat turun keadaan daripada localStorage
-            function saveState() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {}
-            }
-
-            function loadState() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (!raw) return;
-                    const parsed = JSON.parse(raw);
-
-                    if (typeof parsed.count === "number" && parsed.count >= 0) {
-                        state.count = Math.floor(parsed.count);
-                    }
-                    if (typeof parsed.target === "number" && parsed.target >= 1) {
-                        state.target = Math.min(Math.floor(parsed.target), 1000000);
-                    }
-                    if (VALID_COLOR_THEMES.indexOf(parsed.colorTheme) !== -1) {
-                        state.colorTheme = parsed.colorTheme;
-                    }
-                    if (parsed.theme === "light" || parsed.theme === "dark") {
-                        state.theme = parsed.theme;
-                    }
-                    if (typeof parsed.soundEnabled === "boolean") {
-                        state.soundEnabled = parsed.soundEnabled;
-                    }
-                    if (typeof parsed.vibrateEnabled === "boolean") {
-                        state.vibrateEnabled = parsed.vibrateEnabled;
-                    }
-                } catch (e) {}
-            }
-
-            // Kemas kini tema warna & mod cerah/gelap
-            function applyThemes() {
-                htmlEl.setAttribute("data-theme", state.theme);
-                htmlEl.setAttribute("data-color-theme", state.colorTheme);
-
-                if (state.theme === "dark") {
-                    themeIconSun.style.display = "block";
-                    themeIconMoon.style.display = "none";
+            // Kemas kini status butang sasaran yang aktif
+            targetBtns.forEach(btn => {
+                const btnTarget = parseInt(btn.dataset.target, 10);
+                if (btnTarget === state.target) {
+                    btn.classList.add("bg-emerald-700", "text-white", "shadow-sm");
+                    btn.classList.remove("text-emerald-900/70", "hover:bg-emerald-50");
                 } else {
-                    themeIconSun.style.display = "none";
-                    themeIconMoon.style.display = "block";
+                    btn.classList.remove("bg-emerald-700", "text-white", "shadow-sm");
+                    btn.classList.add("text-emerald-900/70", "hover:bg-emerald-50");
                 }
-
-                swatchBtns.forEach(function (btn) {
-                    btn.classList.toggle("active", btn.getAttribute("data-color-theme") === state.colorTheme);
-                });
-            }
-
-            // Kemas kini ikon togol bunyi & getaran
-            function updateToggleIcons() {
-                soundToggle.classList.toggle("active", state.soundEnabled);
-                soundToggle.classList.toggle("muted", !state.soundEnabled);
-                soundIconOn.style.display = state.soundEnabled ? "block" : "none";
-                soundIconOff.style.display = state.soundEnabled ? "none" : "block";
-
-                vibrateToggle.classList.toggle("active", state.vibrateEnabled);
-                vibrateToggle.classList.toggle("muted", !state.vibrateEnabled);
-            }
-
-            // Kemas kini butang pratetap aktif
-            function updatePresetButtons() {
-                presetBtns.forEach(function (btn) {
-                    const val = parseInt(btn.getAttribute("data-preset"), 10);
-                    btn.classList.toggle("active", val === state.target);
-                });
-            }
-
-            // Kemas kini paparan utama
-            function renderUI() {
-                countDisplay.textContent = state.count.toLocaleString("ms-MY");
-                ratioDisplay.textContent = state.count.toLocaleString("ms-MY") + " / " + state.target.toLocaleString("ms-MY");
-                targetInput.value = state.target;
-
-                const rawPercent = state.target > 0 ? (state.count / state.target) * 100 : 0;
-                const clampedPercent = Math.min(rawPercent, 100);
-                const remain = Math.max(0, state.target - state.count);
-
-                percentBadge.textContent = Math.round(rawPercent) + "%";
-                remainBadge.textContent = remain === 0 ? "Tercapai" : "Baki " + remain.toLocaleString("ms-MY");
-
-                const offset = RING_CIRCUMFERENCE - (clampedPercent / 100) * RING_CIRCUMFERENCE;
-                progressRingFill.style.strokeDashoffset = String(offset);
-                progressRingFill.classList.toggle("completed", state.count >= state.target);
-
-                updatePresetButtons();
-                applyThemes();
-                updateToggleIcons();
-            }
-
-            // Tambah kiraan +1
-            function incrementCount() {
-                state.count += 1;
-
-                // Animasi ringkas nombor kiraan
-                countDisplay.classList.remove("bump");
-                void countDisplay.offsetWidth;
-                countDisplay.classList.add("bump");
-                setTimeout(function () {
-                    countDisplay.classList.remove("bump");
-                }, 110);
-
-                // Animasi tekan butang (berguna untuk pintasan kekunci)
-                countBtn.classList.add("is-pressed");
-                setTimeout(function () {
-                    countBtn.classList.remove("is-pressed");
-                }, 140);
-
-                if (state.count === state.target) {
-                    goalBanner.classList.add("show");
-                    playGoalChime();
-                    triggerVibration([120, 60, 120, 60, 180]);
-                } else {
-                    playClickSound();
-                    triggerVibration(25);
-                }
-
-                saveState();
-                renderUI();
-            }
-
-            // Tetapkan sasaran baharu
-            function setTarget(value) {
-                const parsed = parseInt(value, 10);
-                if (isNaN(parsed) || parsed < 1) {
-                    targetInput.value = state.target;
-                    return;
-                }
-                state.target = Math.min(parsed, 1000000);
-                if (state.count < state.target) {
-                    goalBanner.classList.remove("show");
-                }
-                saveState();
-                renderUI();
-            }
-
-            // Set semula kiraan ke sifar
-            function resetCount() {
-                state.count = 0;
-                goalBanner.classList.remove("show");
-                resetModal.classList.remove("show");
-                triggerVibration(40);
-                saveState();
-                renderUI();
-            }
-
-            // Pendengar acara (Event Listeners)
-            countBtn.addEventListener("click", incrementCount);
-
-            countBtn.addEventListener("pointerdown", function () {
-                countBtn.classList.add("pressed");
             });
 
-            function releaseCountBtn() {
-                countBtn.classList.remove("pressed");
+            // Kemas kini ikon bunyi
+            if (state.soundEnabled) {
+                iconSoundOn.classList.remove("hidden");
+                iconSoundOff.classList.add("hidden");
+            } else {
+                iconSoundOn.classList.add("hidden");
+                iconSoundOff.classList.remove("hidden");
             }
 
-            countBtn.addEventListener("pointerup", releaseCountBtn);
-            countBtn.addEventListener("pointercancel", releaseCountBtn);
-            countBtn.addEventListener("pointerleave", releaseCountBtn);
+            // Kemas kini bacaan zikir
+            const currentZikir = ZIKIR_LIST[state.zikirIndex % ZIKIR_LIST.length];
+            zikirArabic.textContent = currentZikir.arabic;
+            zikirRumi.textContent = currentZikir.rumi;
 
-            document.addEventListener("keydown", function (event) {
-                if (document.activeElement === targetInput || resetModal.classList.contains("show")) {
-                    return;
+            // Tunjukkan notis jika sasaran dicapai
+            if (state.target > 0 && state.count === state.target) {
+                completionBanner.classList.remove("hidden");
+            } else {
+                completionBanner.classList.add("hidden");
+            }
+        }
+
+        function triggerVisualFeedback() {
+            // Kesan denyutan pada nombor
+            countDisplay.classList.add("scale-110");
+            setTimeout(() => countDisplay.classList.remove("scale-110"), 100);
+
+            // Kesan ripple pada butang
+            rippleEffect.classList.remove("animate-ripple");
+            void rippleEffect.offsetWidth; // paksa reflow
+            rippleEffect.classList.add("animate-ripple");
+        }
+
+        // ==========================================
+        // Logik Utama Kiraan
+        // ==========================================
+        function incrementCount() {
+            // Jika sudah mencapai sasaran, pusingan baru bermula pada tekanan seterusnya
+            if (state.target > 0 && state.count >= state.target) {
+                state.count = 1;
+            } else {
+                state.count += 1;
+            }
+            state.total += 1;
+
+            triggerVisualFeedback();
+
+            // Semak jika sasaran baru sahaja dicapai
+            if (state.target > 0 && state.count === state.target) {
+                state.round += 1;
+                playCompletionSound();
+                if (navigator.vibrate) {
+                    navigator.vibrate([80, 60, 120]);
                 }
-                if (event.code === "Space" || event.code === "Enter") {
-                    if (document.activeElement && document.activeElement.tagName === "BUTTON") {
-                        return;
-                    }
-                    event.preventDefault();
+            } else {
+                playClickSound();
+                if (navigator.vibrate) {
+                    navigator.vibrate(25);
+                }
+            }
+
+            saveState();
+            updateUI();
+        }
+
+        // ==========================================
+        // Pengendali Peristiwa (Event Listeners)
+        // ==========================================
+        incrementBtn.addEventListener("click", incrementCount);
+
+        // Sokongan papan kekunci (Space atau Enter untuk mengira di komputer)
+        document.addEventListener("keydown", (e) => {
+            if ((e.code === "Space" || e.code === "Enter") && resetModal.classList.contains("hidden")) {
+                if (document.activeElement.tagName !== "BUTTON") {
+                    e.preventDefault();
                     incrementCount();
                 }
-            });
+            }
+        });
 
-            targetInput.addEventListener("change", function () {
-                setTarget(targetInput.value);
-            });
-
-            targetInput.addEventListener("keydown", function (event) {
-                if (event.key === "Enter") {
-                    setTarget(targetInput.value);
-                    targetInput.blur();
+        // Tukar sasaran
+        targetBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const newTarget = parseInt(btn.dataset.target, 10);
+                state.target = newTarget;
+                if (newTarget > 0 && state.count > newTarget) {
+                    state.count = 0;
                 }
-            });
-
-            presetBtns.forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    setTarget(btn.getAttribute("data-preset"));
-                    playClickSound();
-                });
-            });
-
-            swatchBtns.forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    const chosen = btn.getAttribute("data-color-theme");
-                    if (VALID_COLOR_THEMES.indexOf(chosen) !== -1) {
-                        state.colorTheme = chosen;
-                        saveState();
-                        applyThemes();
-                        playClickSound();
-                    }
-                });
-            });
-
-            closeBanner.addEventListener("click", function () {
-                goalBanner.classList.remove("show");
-            });
-
-            soundToggle.addEventListener("click", function () {
-                state.soundEnabled = !state.soundEnabled;
-                if (state.soundEnabled) playClickSound();
                 saveState();
-                updateToggleIcons();
+                updateUI();
             });
+        });
 
-            vibrateToggle.addEventListener("click", function () {
-                state.vibrateEnabled = !state.vibrateEnabled;
-                if (state.vibrateEnabled) triggerVibration(30);
-                saveState();
-                updateToggleIcons();
-            });
+        // Tukar status bunyi
+        toggleSoundBtn.addEventListener("click", () => {
+            state.soundEnabled = !state.soundEnabled;
+            saveState();
+            updateUI();
+        });
 
-            themeToggle.addEventListener("click", function () {
-                state.theme = state.theme === "dark" ? "light" : "dark";
-                saveState();
-                applyThemes();
-            });
+        // Tukar bacaan zikir
+        zikirCardBtn.addEventListener("click", () => {
+            state.zikirIndex = (state.zikirIndex + 1) % ZIKIR_LIST.length;
+            saveState();
+            updateUI();
+        });
 
-            resetBtn.addEventListener("click", function () {
-                if (state.count === 0) return;
-                resetModal.classList.add("show");
-            });
+        // Buka / Tutup Modal Reset
+        function openModal() {
+            resetModal.classList.remove("hidden");
+            resetModal.classList.add("flex");
+        }
+        function closeModal() {
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+        }
 
-            cancelReset.addEventListener("click", function () {
-                resetModal.classList.remove("show");
-            });
+        openResetModalBtn.addEventListener("click", openModal);
+        cancelResetBtn.addEventListener("click", closeModal);
+        resetModal.addEventListener("click", (e) => {
+            if (e.target === resetModal) closeModal();
+        });
 
-            confirmReset.addEventListener("click", resetCount);
+        // Set semula kiraan semasa sahaja
+        confirmResetCurrentBtn.addEventListener("click", () => {
+            state.count = 0;
+            saveState();
+            updateUI();
+            closeModal();
+        });
 
-            resetModal.addEventListener("click", function (event) {
-                if (event.target === resetModal) {
-                    resetModal.classList.remove("show");
-                }
-            });
+        // Set semula semua rekod
+        confirmResetAllBtn.addEventListener("click", () => {
+            state.count = 0;
+            state.total = 0;
+            state.round = 0;
+            saveState();
+            updateUI();
+            closeModal();
+        });
 
-            // Mulakan aplikasi
+        // Mulakan aplikasi
+        window.onload = () => {
             loadState();
-            renderUI();
-        })();
+            updateUI();
+        };
     </script>
 </body>
 </html>
