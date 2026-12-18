@@ -28,6 +28,7 @@
             --text-secondary: #98b8ac;
             --accent: #10b981;
             --accent-hover: #059669;
+            --accent-press: #34d399;
             --accent-contrast: #ffffff;
             --accent-highlight: #d4af37;
             --accent-soft: rgba(16, 185, 129, 0.16);
@@ -50,6 +51,7 @@
             --text-secondary: #3f6356;
             --accent: #059669;
             --accent-hover: #047857;
+            --accent-press: #10b981;
             --accent-contrast: #ffffff;
             --accent-highlight: #b45309;
             --accent-soft: rgba(5, 150, 105, 0.13);
@@ -73,6 +75,7 @@
             --text-secondary: #98b4cc;
             --accent: #0284c7;
             --accent-hover: #0369a1;
+            --accent-press: #38bdf8;
             --accent-contrast: #ffffff;
             --accent-highlight: #38bdf8;
             --accent-soft: rgba(2, 132, 199, 0.22);
@@ -95,6 +98,7 @@
             --text-secondary: #3b5c76;
             --accent: #0284c7;
             --accent-hover: #0369a1;
+            --accent-press: #0ea5e9;
             --accent-contrast: #ffffff;
             --accent-highlight: #0369a1;
             --accent-soft: rgba(2, 132, 199, 0.13);
@@ -118,6 +122,7 @@
             --text-secondary: #b5a8d1;
             --accent: #8b5cf6;
             --accent-hover: #7c3aed;
+            --accent-press: #a78bfa;
             --accent-contrast: #ffffff;
             --accent-highlight: #c4b5fd;
             --accent-soft: rgba(139, 92, 246, 0.22);
@@ -140,6 +145,7 @@
             --text-secondary: #56427d;
             --accent: #7c3aed;
             --accent-hover: #6d28d9;
+            --accent-press: #8b5cf6;
             --accent-contrast: #ffffff;
             --accent-highlight: #6d28d9;
             --accent-soft: rgba(124, 58, 237, 0.12);
@@ -163,6 +169,7 @@
             --text-secondary: #cfa3b9;
             --accent: #e11d48;
             --accent-hover: #be123c;
+            --accent-press: #fb7185;
             --accent-contrast: #ffffff;
             --accent-highlight: #fb7185;
             --accent-soft: rgba(225, 29, 72, 0.22);
@@ -185,6 +192,7 @@
             --text-secondary: #7a3e54;
             --accent: #e11d48;
             --accent-hover: #be123c;
+            --accent-press: #f43f5e;
             --accent-contrast: #ffffff;
             --accent-highlight: #be123c;
             --accent-soft: rgba(225, 29, 72, 0.12);
@@ -654,41 +662,20 @@
 
         .count-btn {
             width: 100%;
-            min-height: 92px;
-            border-radius: var(--radius-lg);
+            min-height: 78px;
+            border-radius: 18px;
             border: none;
-            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-            color: var(--accent-contrast);
-            font-family: inherit;
-            font-size: 1.42rem;
-            font-weight: 800;
-            letter-spacing: -0.01em;
+            background: var(--accent);
             cursor: pointer;
-            box-shadow: var(--shadow-btn);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
+            display: block;
             user-select: none;
             touch-action: manipulation;
-            transition: transform 0.08s ease, filter 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .count-btn:hover {
-            filter: brightness(1.06);
+            transition: background-color 0.12s ease;
         }
 
         .count-btn:active,
         .count-btn.pressed {
-            transform: scale(0.96);
-            filter: brightness(0.95);
-        }
-
-        .count-btn .btn-hint {
-            font-size: 0.74rem;
-            font-weight: 500;
-            opacity: 0.88;
+            background: var(--accent-press);
         }
 
         .app-footer {
@@ -783,8 +770,7 @@
                 font-size: 3.4rem;
             }
             .count-btn {
-                min-height: 86px;
-                font-size: 1.28rem;
+                min-height: 78px;
             }
         }
     </style>
@@ -935,10 +921,7 @@
 
         <!-- 3. BAHAGIAN BAWAH: ZON IBU JARI & FOOTER -->
         <div class="bottom-zone">
-            <button id="countBtn" class="count-btn" type="button" aria-label="Tekan untuk tambah kiraan">
-                <span>Tekan untuk Kira</span>
-                <span class="btn-hint">Atau guna kekunci Space / Enter</span>
-            </button>
+            <button id="countBtn" class="count-btn" type="button" aria-label="Kira"></button>
 
             <footer class="app-footer">
                 Dibangunkan oleh Fauzi &bull; Tasbih Digital 2026
@@ -1191,10 +1174,10 @@
                 }, 110);
 
                 // Animasi tekan butang (berguna untuk pintasan kekunci)
-                countBtn.classList.add("pressed");
+                countBtn.classList.add("is-pressed");
                 setTimeout(function () {
-                    countBtn.classList.remove("pressed");
-                }, 100);
+                    countBtn.classList.remove("is-pressed");
+                }, 140);
 
                 if (state.count === state.target) {
                     goalBanner.classList.add("show");
@@ -1236,6 +1219,18 @@
 
             // Pendengar acara (Event Listeners)
             countBtn.addEventListener("click", incrementCount);
+
+            countBtn.addEventListener("pointerdown", function () {
+                countBtn.classList.add("pressed");
+            });
+
+            function releaseCountBtn() {
+                countBtn.classList.remove("pressed");
+            }
+
+            countBtn.addEventListener("pointerup", releaseCountBtn);
+            countBtn.addEventListener("pointercancel", releaseCountBtn);
+            countBtn.addEventListener("pointerleave", releaseCountBtn);
 
             document.addEventListener("keydown", function (event) {
                 if (document.activeElement === targetInput || resetModal.classList.contains("show")) {
